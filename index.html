@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anjali Kholiya, Software Engineer working with Python, Generative AI and PostgreSQL.">
+  <title>Anjali Kholiya · Software Engineer</title>
+  <script>
+    // Pick the palette before the browser paints the card.
+    const themeKey = "anjali-profile-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    let chosenTheme = null;
+
+    try {
+      const saved = localStorage.getItem(themeKey);
+      if (saved === "light" || saved === "dark") chosenTheme = saved;
+    } catch {
+      // Some browsers restrict storage for local files.
+    }
+
+    function currentTheme() {
+      return chosenTheme || (systemTheme.matches ? "dark" : "light");
+    }
+
+    document.documentElement.dataset.theme = currentTheme();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f3fd;
+      --surface: #fff;
+      --ink: #191b35;
+      --muted: #646982;
+      --email: #464b65;
+      --line: #e8e9f3;
+      --accent: #5748d9;
+      --accent-hover: #4939c8;
+      --focus: #5340df;
+      --success: #06745e;
+      --shadow: 0 22px 65px -18px #39357835, 0 4px 14px #3935780a;
+      --toggle-bg: #ffffffdf;
+      --python: #285eab;
+      --ai: #6b40bc;
+      --database: #08756f;
+      --sky: #948ff2;
+      --haze: #e2c1f5;
+      --horizon: #ffd4b1;
+      --far: #b499d9;
+      --peaks: #8877c7;
+      --rock: #655db0;
+      --snow: #ffe1dc;
+      --hills: #514f9f;
+      --forest: #333873;
+      --pines: #20264f;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0e1020;
+      --surface: #1b1e33;
+      --ink: #f6f5ff;
+      --muted: #b8bdd6;
+      --email: #d5d8ea;
+      --line: #34384f;
+      --accent: #6555e5;
+      --accent-hover: #7060ed;
+      --focus: #b7acff;
+      --success: #087d65;
+      --shadow: 0 25px 75px -16px #0009, 0 0 0 1px #ffffff12;
+      --toggle-bg: #191c39de;
+      --python: #9ac9ff;
+      --ai: #c9acff;
+      --database: #75e1d0;
+      --sky: #161d55;
+      --haze: #454799;
+      --horizon: #bd91d4;
+      --far: #746cb0;
+      --peaks: #5558a0;
+      --rock: #393d80;
+      --snow: #bbbff9;
+      --hills: #2b326a;
+      --forest: #1b2351;
+      --pines: #111733;
+    }
+
+    * { box-sizing: border-box; }
+    body, h1, p, ul { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem clamp(.75rem, 4vw, 2rem);
+      background-color: var(--page);
+      background-image:
+        radial-gradient(ellipse at 16% 12%, #9288ff20, transparent 55%),
+        radial-gradient(ellipse at 92% 86%, #75afff1c, transparent 52%);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg { display: block; flex-shrink: 0; }
+    button { font: inherit; cursor: pointer; border: 0; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .card {
+      width: min(100%, 30rem);
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 1.65rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      text-align: center;
+      --avatar-size: clamp(5.75rem, 24vw, 7rem);
+    }
+
+    /* The portrait overlaps the edge of the illustrated cover. */
+    .cover { position: relative; }
+    .landscape { width: 100%; height: auto; aspect-ratio: 8 / 3; min-height: 8.5rem; }
+    .theme-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      color: var(--ink);
+      background: var(--toggle-bg);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px #17174518, inset 0 0 0 1px #ffffff45;
+    }
+    .theme-toggle:focus-visible { outline-color: #fff; box-shadow: 0 0 0 4px #27214f; }
+    .theme-toggle svg { grid-area: 1 / 1; }
+    .night, .sun-icon, [data-theme="dark"] .day, [data-theme="dark"] .moon-icon { opacity: 0; }
+    [data-theme="dark"] .night, [data-theme="dark"] .sun-icon { opacity: 1; }
+    .sun-icon, [data-theme="dark"] .moon-icon { transform: rotate(-75deg) scale(.45); }
+    [data-theme="dark"] .sun-icon { transform: rotate(0) scale(1); }
+
+    .profile { padding: 0 clamp(1rem, 6.5vw, 2.25rem) 2rem; }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: var(--avatar-size);
+      aspect-ratio: 1;
+      margin: calc(var(--avatar-size) / -2) auto 1rem;
+      border-radius: 50%;
+      border: .32rem solid var(--surface);
+      background: linear-gradient(145deg, #9385ff -12%, #6454df 55%, #4936bd);
+      box-shadow: 0 4px 14px #25206624;
+      color: white;
+      font-size: calc(var(--avatar-size) * .36);
+      font-weight: 650;
+      letter-spacing: -.045em;
+    }
+    h1 { font-size: clamp(1.75rem, 7vw, 2.125rem); line-height: 1.2; letter-spacing: -.04em; }
+    .role { margin-top: .3rem; font-size: 1.0625rem; color: var(--muted); }
+    .skills {
+      padding: 0;
+      margin: 1.35rem -.5rem 1.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      justify-content: center;
+      list-style: none;
+    }
+    .skills li {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .47rem .7rem;
+      font-size: .875rem;
+      font-weight: 600;
+      line-height: 1.45;
+      border-radius: 2rem;
+      background: color-mix(in srgb, currentColor 8%, transparent);
+      border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    }
+    .python { color: var(--python); }
+    .ai { color: var(--ai); }
+    .database { color: var(--database); }
+
+    .contact { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+    .email-line, .copy-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+    }
+    .email-line { color: var(--email); font-size: .96rem; }
+    .email-line a {
+      color: inherit;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+    .email-line a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .copy-button {
+      width: 100%;
+      min-height: 3.125rem;
+      margin-top: 1.05rem;
+      padding: .75rem;
+      border-radius: .85rem;
+      color: white;
+      background: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 5px 14px #4c3acb26;
+    }
+    .copy-button.copied { background: var(--success); box-shadow: none; }
+    .copy-button .check, .copied .copy-icon { display: none; }
+    .copied .check { display: block; }
+    .feedback { font-size: .875rem; color: var(--muted); }
+    .feedback:not(:empty) { margin-top: .75rem; }
+    .copied + .feedback {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    @media (max-width: 31rem) {
+      .profile { padding: 0 1.125rem 1.5rem; }
+      .skills { gap: .375rem; margin-block: 1.15rem 1.4rem; }
+      .skills li { font-size: .79rem; padding: .45rem .55rem; gap: .28rem; }
+      .theme-toggle { top: .75rem; right: .75rem; }
+      .email-line { font-size: .875rem; gap: .4rem; }
+      .contact { padding-top: 1.15rem; }
+    }
+    @media (max-width: 26rem) {
+      .skills li { font-size: .75rem; padding-inline: .375rem; gap: .2rem; }
+      .skills svg { width: .9375rem; height: .9375rem; }
+    }
+    @media (max-width: 23.5rem) {
+      .skills svg { display: none; }
+      .skills li { padding-inline: clamp(.3rem, 4vw - .5rem, .5rem); }
+    }
+
+    @media (hover: hover) {
+      .theme-toggle:hover { background: var(--surface); }
+      .copy-button:hover:not(.copied) { background: var(--accent-hover); }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .skills li:hover { transform: translateY(-2px); }
+      .theme-toggle:hover { transform: scale(1.06); }
+      .copy-button:hover { transform: translateY(-1px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes enter {
+        from { opacity: 0; transform: translateY(14px); }
+      }
+      .card { animation: enter .55s cubic-bezier(.2,.7,.3,1) both; }
+      body, .card, .role, .avatar, .contact, .email-line, .skills li, button {
+        transition: background-color .32s, color .32s, border-color .32s,
+                    box-shadow .32s, transform .18s ease;
+      }
+      .landscape * { transition: fill .45s, stop-color .45s, opacity .4s; }
+      .theme-toggle svg { transition: opacity .25s, transform .4s ease; }
+      .card button:active { transform: scale(.98); }
+      .copied .check { animation: enter .22s ease-out; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <div class="cover">
+      <!-- A single inline illustration shares the card's theme palette. -->
+      <svg class="landscape" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="var(--sky)"/>
+            <stop offset=".39" stop-color="var(--haze)"/>
+            <stop offset=".7" stop-color="var(--horizon)"/>
+          </linearGradient>
+          <radialGradient id="sunlight">
+            <stop stop-color="#fff6c3"/>
+            <stop offset=".35" stop-color="#ffceab" stop-opacity=".77"/>
+            <stop offset="1" stop-color="#ffc7ab" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="moonlight">
+            <stop stop-color="#abdfff" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#a6bdff" stop-opacity="0"/>
+          </radialGradient>
+          <path id="star" d="M0-7Q1-1 6 0 1 1 0 7-1 1-6 0-1-1 0-7Z"/>
+          <path id="fir" d="M0-100-5-78-3-79-9-65-5-67-13-52-8-54-16-38-10-41-19-24-12-27-23-7-3-11-2 0H2L3-11 22-7 12-27 19-24 10-41 16-38 8-54 13-52 5-67 9-65 3-79 5-78Z"/>
+          <g id="grove">
+            <use href="#fir" transform="translate(0 0) scale(.54 .68)"/>
+            <use href="#fir" transform="translate(15 2) scale(.39 .49)"/>
+            <use href="#fir" transform="translate(28 1) scale(.63 .82)"/>
+            <use href="#fir" transform="translate(48 0) scale(.48 .58)"/>
+            <use href="#fir" transform="translate(59 0) scale(.31 .45)"/>
+            <use href="#fir" transform="translate(73 1) scale(.68 .94)"/>
+            <use href="#fir" transform="translate(90 0) scale(.45 .68)"/>
+            <use href="#fir" transform="translate(104 2) scale(.5 .55)"/>
+          </g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h960v360H0z"/>
+        <g class="day">
+          <circle cx="228" cy="154" r="310" fill="url(#sunlight)"/>
+          <circle cx="228" cy="135" r="45" fill="#fff7d7"/>
+          <g fill="#ffecdf" opacity=".65">
+            <path d="M0 108q29-9 63-6 23-13 56-3l27 3 41 6ZM108 119q27-7 62-2l31 2Z"/>
+            <path d="M537 86q27-8 52-6 27-13 57-4l42 3 38 7ZM718 98l44-8 20 4 42 4Z"/>
+            <path d="M250 165l61-9 25 4 40 5ZM493 141l41-6 53 6Z"/>
+          </g>
+          <g fill="none" stroke="#554989" stroke-width="3.5" stroke-linecap="round">
+            <path d="M351 94q10-2 16 7 3-11 14-13M398 69q8-1 13 5 5-8 13-8"/>
+            <path d="M420 117q7-2 12 4 3-7 10-8"/>
+          </g>
+        </g>
+        <g class="night" fill="#fff9ea">
+          <circle cx="228" cy="135" r="166" fill="url(#moonlight)"/>
+          <path d="M240 91a46 46 0 1 0 32 56 38 38 0 0 1-32-56Z"/>
+          <use href="#star" x="128" y="55"/><use href="#star" x="321" y="98"/>
+          <use href="#star" x="478" y="52"/><use href="#star" x="586" y="114"/>
+          <use href="#star" x="746" y="45"/><use href="#star" x="812" y="145"/>
+          <path stroke="#fff" stroke-linecap="round" stroke-width="4"
+                d="M32 88h0M81 38h0M160 138h0M195 44h0M304 38h0M381 149h0M397 68h0M494 118h0M552 41h0M665 61h0M786 88h0M907 136h0"/>
+          <path stroke="#fff" stroke-linecap="round" stroke-width="2.5" opacity=".8"
+                d="M60 121h0M121 84h0M240 30h0M284 67h0M349 61h0M409 23h0M379 112h0M442 92h0M476 165h0M529 73h0M571 77h0M621 33h0M707 77h0M805 28h0M833 112h0M934 75h0"/>
+        </g>
+
+        <!-- Layered mountain ridges and snowfields -->
+        <path fill="var(--far)" d="M0 172 75 139 108 154 143 151 209 196 265 182 284 186 370 146 397 158 414 154 476 180 534 153 569 161 626 133 757 181 859 133 915 158 960 140V360H0Z"/>
+        <path fill="var(--peaks)" d="M0 125 64 146 91 164 112 160 183 199 218 214 266 202 308 213 393 176 434 191 464 194 509 176 530 178 565 153 582 150 609 128 620 131 675 92 700 113 714 114 777 166 802 145 824 151 866 179 960 127V360H0Z"/>
+        <path fill="var(--rock)" d="M675 92 700 113 714 114 777 166 802 145 824 151 866 179 960 127V360H310L430 261 537 224 592 183 631 168 669 125 652 131Z"/>
+        <path fill="var(--snow)" d="M530 178 565 153 582 150 609 128 620 131 675 92 700 113 714 114 749 143 717 131 705 136 686 120 705 153 675 130 656 153 664 127 626 161 638 139 610 151 614 140 586 163 581 157Z"/>
+        <path fill="var(--snow)" opacity=".58" d="M675 92 637 139 647 121 620 131ZM739 192 802 145 824 151 839 163 804 153 793 172 791 162ZM338 200 393 176 434 191 400 186 385 194 390 184Z"/>
+        <path fill="var(--hills)" d="M0 152 65 177 87 175 153 203 218 221 275 236 338 230 419 263 487 279 568 245 603 244 719 193 755 195 799 186 821 188 897 156 960 150V360H0Z"/>
+        <g fill="var(--forest)">
+          <path d="M0 210Q100 222 197 262T414 316L553 334Q686 252 792 248L960 196V360H0Z"/>
+          <use href="#grove" transform="translate(0 234) scale(.8 .63)"/>
+          <use href="#grove" transform="translate(82 252) scale(.77 .55)"/>
+          <use href="#grove" transform="translate(153 280) scale(.68 .48)"/>
+          <use href="#grove" transform="translate(217 298) scale(.53 .42)"/>
+          <use href="#grove" transform="translate(270 311) scale(.47 .36)"/>
+          <use href="#grove" transform="translate(327 324) scale(.5 .3)"/>
+          <use href="#grove" transform="translate(683 284) scale(-.56 .33)"/>
+          <use href="#grove" transform="translate(745 267) scale(-.56 .45)"/>
+          <use href="#grove" transform="translate(818 257) scale(-.74 .53)"/>
+          <use href="#grove" transform="translate(876 238) scale(-.6 .6)"/>
+          <use href="#grove" transform="translate(960 222) scale(-.81 .7)"/>
+        </g>
+        <g fill="var(--pines)">
+          <path d="M0 250Q109 273 185 314T415 360H0ZM542 360Q721 341 806 301T960 254V360Z"/>
+          <use href="#grove" transform="translate(6 300) scale(1.05 1.29)"/>
+          <use href="#grove" transform="translate(94 334) scale(1 1.04)"/>
+          <use href="#grove" transform="translate(194 354) scale(.83 .69)"/>
+          <use href="#grove" transform="translate(265 371) scale(.9 .61)"/>
+          <use href="#grove" transform="translate(705 369) scale(-.93 .62)"/>
+          <use href="#grove" transform="translate(781 349) scale(-.9 .82)"/>
+          <use href="#grove" transform="translate(860 324) scale(-.85 1.15)"/>
+          <use href="#grove" transform="translate(965 298) scale(-1.11 1.46)"/>
+        </g>
+      </svg>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+        </svg>
+        <svg class="sun-icon" width="23" height="23" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+      </button>
+    </div>
+    <div class="profile">
+      <header>
+        <div class="avatar" aria-hidden="true">AK</div>
+        <h1 id="name">Anjali Kholiya</h1>
+        <p class="role">Software Engineer</p>
+      </header>
+
+      <ul class="skills" aria-label="Technical skills" role="list">
+        <li class="python">
+          <svg width="17" height="17" viewBox="0 0 24 24" color="#3776ab" aria-hidden="true">
+            <path id="snake" fill="currentColor" fill-rule="evenodd"
+                  d="M12 1Q6.5 1 6.5 4v2.5h6v1H4Q1 7.5 1 13t3 5.5h1.5V16a4.5 4.5 0 0 1 4.5-4.5h4A3.5 3.5 0 0 0 17.5 8V4Q17.5 1 12 1ZM9.5 3a1 1 0 1 0 0 2 1 1 0 1 0 0-2Z"/>
+            <use href="#snake" color="#f2b632" transform="rotate(180 12 12)"/>
+          </svg>
+          Python
+        </li>
+        <li class="ai">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9 3C10.4 10 11 10.6 18 12c-7 1.4-7.6 2-9 9C7.6 14 7 13.4 0 12c7-1.4 7.6-2 9-9ZM18 0c.8 3.9 1.1 4.2 5 5-3.9.8-4.2 1.1-5 5-.8-3.9-1.1-4.2-5-5 3.9-.8 4.2-1.1 5-5Zm1 15q.7 3.3 4 4-3.3.7-4 4-.7-3.3-4-4 3.3-.7 4-4Z"/>
+          </svg>
+          Generative AI
+        </li>
+        <li class="database">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/>
+            <path d="M3.5 5.5v13c0 4.7 17 4.7 17 0v-13m-17 6.5c0 4.7 17 4.7 17 0"/>
+          </svg>
+          PostgreSQL
+        </li>
+      </ul>
+
+      <footer class="contact">
+        <p class="email-line">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="2" y="4.5" width="20" height="15" rx="3"/>
+            <path d="m3 6 7.6 6a2.3 2.3 0 0 0 2.8 0L21 6"/>
+          </svg>
+          <a id="email" href="mailto:kholiyaanjali741@gmail.com">kholiyaanjali741@gmail.com</a>
+        </p>
+        <button class="copy-button" type="button">
+          <svg class="copy-icon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+            <path d="M15.5 5v-.5A2.5 2.5 0 0 0 13 2H4.5A2.5 2.5 0 0 0 2 4.5V13a2.5 2.5 0 0 0 2.5 2.5H5"/>
+          </svg>
+          <svg class="check" width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 12 5 5L20 6"/>
+          </svg>
+          <span>Copy Email</span>
+        </button>
+        <p class="feedback" role="status" aria-atomic="true"></p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const themeButton = document.querySelector(".theme-toggle");
+
+    function applyTheme() {
+      const theme = currentTheme();
+      document.documentElement.dataset.theme = theme;
+      themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+      themeButton.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    }
+
+    applyTheme();
+    systemTheme.addEventListener?.("change", applyTheme);
+    themeButton.addEventListener("click", () => {
+      chosenTheme = currentTheme() === "dark" ? "light" : "dark";
+      applyTheme();
+      try {
+        localStorage.setItem(themeKey, chosenTheme);
+      } catch {
+        // The in-memory choice still works until the page closes.
+      }
+    });
+
+    const email = document.getElementById("email");
+    const copyButton = document.querySelector(".copy-button");
+    const copyLabel = copyButton.querySelector("span");
+    const feedback = document.querySelector(".feedback");
+    let resetTimer;
+    let copying = false;
+
+    async function copyEmail() {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(email.textContent);
+          return true;
+        }
+      } catch {
+        // Clipboard permissions can be limited when opening index.html directly.
+      }
+
+      // Select just the visible address for browsers with legacy copy support.
+      try {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(email);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        if (document.execCommand("copy")) {
+          selection.removeAllRanges();
+          return true;
+        }
+      } catch {
+        // Keep the address selectable for manual copying.
+      }
+      return false;
+    }
+
+    function resetFeedback() {
+      copyButton.classList.remove("copied");
+      copyLabel.textContent = "Copy Email";
+      feedback.textContent = "";
+    }
+
+    copyButton.addEventListener("click", async () => {
+      if (copying) return;
+      copying = true;
+      clearTimeout(resetTimer);
+      const copied = await copyEmail();
+      copying = false;
+      resetFeedback();
+
+      if (copied) {
+        copyButton.classList.add("copied");
+        copyLabel.textContent = "Copied!";
+        feedback.textContent = "Email address copied to clipboard.";
+        resetTimer = setTimeout(resetFeedback, 2200);
+      } else {
+        feedback.textContent = "Couldn’t copy automatically. Select the address and use your device’s Copy command.";
+      }
+    });
+  </script>
+</body>
+</html>
